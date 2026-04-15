@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Register – DriveShare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 fade-in">
+
+    <div class="ds-page-header">
+      <p class="ds-section-title">Create Account</p>
+      <h2 class="mb-0">Join DriveShare</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-4">
+        <form method="POST">
+
+          <p class="ds-section-title mb-3" style="font-size:.65rem">Account Details</p>
+          <div class="row mb-3">
+            <div class="col">
+              <label class="form-label">Username</label>
+              <input type="text" name="username" class="form-control" required />
+            </div>
+            <div class="col">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required minlength="6" />
+          </div>
+
+          <p class="ds-section-title mb-3" style="font-size:.65rem">Security Questions
+            <span class="pattern-badge ms-2">Chain of Responsibility</span>
+          </p>
+
+          {% for i in [1,2,3] %}
+          <div class="mb-3 p-3" style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md)">
+            <div style="font-size:.72rem;font-weight:700;color:var(--mint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem">
+              Question {{ i }}
+            </div>
+            <input type="text" name="q{{ i }}" class="form-control mb-2" placeholder="Enter your security question" required />
+            <input type="text" name="a{{ i }}" class="form-control" placeholder="Your answer" required />
+          </div>
+          {% endfor %}
+
+          <button type="submit" class="btn btn-ds w-100 py-2 mt-2">
+            Create Account <i class="bi bi-arrow-right-short"></i>
+          </button>
+        </form>
+        <div class="text-center mt-3" style="font-size:.8rem">
+          Already have an account? <a href="{{ url_for('auth.login') }}" style="color:var(--mint)">Sign in →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – DriveShare{% endblock %}
+{% block content %}
+
+<div class="ds-page-header fade-in">
+  <div class="d-flex align-items-center gap-3 mb-1">
+    <div>
+      <p class="ds-section-title mb-0">Welcome back</p>
+      <h2 class="mb-0">{{ current_user.username }}</h2>
+    </div>
+    <div class="ms-auto text-end">
+      <div class="ds-pill"><i class="bi bi-wallet2"></i> ${{ "%.2f"|format(current_user.balance) }}</div>
+      <div style="font-size:.72rem;color:var(--text-muted);margin-top:.3rem">account balance</div>
+    </div>
+  </div>
+</div>
+
+<!-- Notifications -->
+{% if notifications %}
+<div class="mb-4 fade-in fade-in-1">
+  <p class="ds-section-title">Notifications</p>
+  {% for n in notifications %}
+  <div class="alert alert-info d-flex align-items-start gap-2 mb-2">
+    <i class="bi bi-bell-fill mt-1" style="flex-shrink:0"></i>
+    <span style="font-size:.875rem">{{ n.message }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="row g-4">
+
+  <!-- My Listings -->
+  <div class="col-md-6 fade-in fade-in-2">
+    <p class="ds-section-title">My Listings</p>
+    {% if my_cars %}
+      {% for car in my_cars %}
+      <a href="{{ url_for('cars.detail', car_id=car.id) }}" class="text-decoration-none">
+        <div class="card mb-3" style="cursor:pointer">
+          <div class="card-body d-flex align-items-center gap-3">
+            <div style="width:44px;height:44px;background:var(--mint-glow);border:1px solid var(--border-accent);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <i class="bi bi-car-front" style="color:var(--mint);font-size:1.2rem"></i>
+            </div>
+            <div class="flex-grow-1 min-width-0">
+              <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:.95rem">{{ car.year }} {{ car.make }} {{ car.model }}</div>
+              <div style="font-size:.78rem;color:var(--text-muted)"><i class="bi bi-geo-alt"></i> {{ car.location }}</div>
+            </div>
+            <div class="text-end">
+              <div class="ds-price" style="font-size:1.1rem">${{ "%.0f"|format(car.price_per_day) }}</div>
+              <div style="font-size:.68rem;color:var(--text-muted)">/day</div>
+              <span class="badge {% if car.is_available %}bg-success{% else %}bg-secondary{% endif %} mt-1">
+                {% if car.is_available %}Available{% else %}Unlisted{% endif %}
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    {% else %}
+      <div class="card">
+        <div class="card-body text-center py-4">
+          <i class="bi bi-car-front" style="font-size:2rem;color:var(--text-muted)"></i>
+          <p style="color:var(--text-muted);font-size:.875rem;margin-top:.5rem;margin-bottom:1rem">No listings yet</p>
+          <a href="{{ url_for('cars.new_car') }}" class="btn btn-ds btn-sm">+ List Your First Car</a>
+        </div>
+      </div>
+    {% endif %}
+    <a href="{{ url_for('cars.new_car') }}" class="btn btn-outline-secondary btn-sm w-100 mt-1">
+      <i class="bi bi-plus-circle"></i> Add a Listing
+    </a>
+  </div>
+
+  <!-- My Bookings -->
+  <div class="col-md-6 fade-in fade-in-3">
+    <p class="ds-section-title">Recent Bookings</p>
+    {% if my_bookings %}
+      {% for b in my_bookings[:4] %}
+      <div class="card mb-3">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div style="width:44px;height:44px;background:rgba(14,165,201,0.1);border:1px solid rgba(14,165,201,0.25);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="bi bi-calendar-check" style="color:var(--teal);font-size:1.1rem"></i>
+          </div>
+          <div class="flex-grow-1 min-width-0">
+            <div style="font-family:'Exo 2',sans-serif;font-weight:700;font-size:.9rem">{{ b.car.year }} {{ b.car.make }} {{ b.car.model }}</div>
+            <div style="font-size:.75rem;color:var(--text-muted)">{{ b.start_date }} → {{ b.end_date }}</div>
+          </div>
+          <div class="text-end">
+            <div style="font-weight:700;color:var(--mint);font-family:'Exo 2',sans-serif">${{ "%.0f"|format(b.total_price) }}</div>
+            <span class="badge {% if b.status=='confirmed' %}bg-success{% elif b.status=='cancelled' %}bg-danger{% else %}bg-warning{% endif %}">
+              {{ b.status }}
+            </span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="card">
+        <div class="card-body text-center py-4">
+          <i class="bi bi-calendar-x" style="font-size:2rem;color:var(--text-muted)"></i>
+          <p style="color:var(--text-muted);font-size:.875rem;margin-top:.5rem;margin-bottom:1rem">No bookings yet</p>
+          <a href="{{ url_for('cars.list_cars') }}" class="btn btn-ds btn-sm">Browse Cars</a>
+        </div>
+      </div>
+    {% endif %}
+    <a href="{{ url_for('bookings.my_bookings') }}" class="btn btn-outline-secondary btn-sm w-100 mt-1">
+      View All Bookings
+    </a>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Book a Car – DriveShare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header card-header-ds">
+        <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Reserve: {{ car.year }} {{ car.make }} {{ car.model }}</h5>
+        <small class="opacity-75">Mediator pattern handles conflict checking &amp; price computation</small>
+      </div>
+      <div class="card-body p-4">
+        <div class="alert alert-light border small mb-3">
+          <strong>${{ "%.2f"|format(car.price_per_day) }}/day</strong> &bull; {{ car.location }}
+        </div>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Start Date</label>
+            <input type="date" name="start_date" class="form-control" min="{{ today }}" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">End Date</label>
+            <input type="date" name="end_date" class="form-control" min="{{ today }}" required />
+          </div>
+          <div class="form-text text-muted mb-3">
+            <i class="bi bi-info-circle"></i>
+            The BookingMediator will check for date conflicts and calculate your total automatically.
+          </div>
+          <button type="submit" class="btn btn-ds w-100">
+            <i class="bi bi-check-lg"></i> Confirm Booking
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

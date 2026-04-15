@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Login – DriveShare{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height:70vh">
+  <div class="col-md-4 fade-in">
+
+    <div class="text-center mb-4">
+      <div style="display:inline-flex;align-items:center;gap:.5rem;font-family:'Exo 2',sans-serif;font-weight:800;font-size:1.6rem;color:var(--text-primary)">
+        <span style="display:inline-block;width:10px;height:10px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)"></span>
+        DriveShare
+      </div>
+      <p style="color:var(--text-muted);font-size:.875rem;margin-top:.5rem">Sign in to your account</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-4">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required autofocus />
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required />
+          </div>
+          <button type="submit" class="btn btn-ds w-100 py-2">
+            Sign In <i class="bi bi-arrow-right-short"></i>
+          </button>
+        </form>
+
+        <hr class="ds-divider" style="margin:1.25rem 0">
+
+        <div class="d-flex justify-content-between" style="font-size:.8rem">
+          <a href="{{ url_for('auth.forgot_password') }}" style="color:var(--text-muted)">Forgot password?</a>
+          <a href="{{ url_for('auth.register') }}" style="color:var(--mint)">Create account →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

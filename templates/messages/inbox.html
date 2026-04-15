@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Inbox – DriveShare{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="bi bi-envelope"></i> Messages</h3>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <h5 class="text-muted">Received</h5>
+    {% if received %}
+      {% for msg in received %}
+      <div class="card shadow-sm mb-2">
+        <div class="card-body py-2">
+          <div class="d-flex justify-content-between">
+            <strong class="small">{{ msg.sender.username }}</strong>
+            <span class="text-muted small">{{ msg.timestamp.strftime('%b %d, %H:%M') }}</span>
+          </div>
+          <p class="mb-1 small">{{ msg.body }}</p>
+          <a href="{{ url_for('messages.send_message', receiver_id=msg.sender_id) }}"
+             class="btn btn-outline-secondary btn-sm py-0 px-2">Reply</a>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted small">No messages received.</p>
+    {% endif %}
+  </div>
+
+  <div class="col-md-6">
+    <h5 class="text-muted">Sent</h5>
+    {% if sent %}
+      {% for msg in sent %}
+      <div class="card shadow-sm mb-2 bg-light">
+        <div class="card-body py-2">
+          <div class="d-flex justify-content-between">
+            <strong class="small">To: {{ msg.receiver.username }}</strong>
+            <span class="text-muted small">{{ msg.timestamp.strftime('%b %d, %H:%M') }}</span>
+          </div>
+          <p class="mb-0 small">{{ msg.body }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted small">No messages sent.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

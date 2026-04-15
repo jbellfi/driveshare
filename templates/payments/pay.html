@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Payment – DriveShare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 fade-in">
+
+    <div class="ds-page-header text-center">
+      <p class="ds-section-title justify-content-center">Secure Checkout</p>
+      <h2 class="mb-0">Complete Payment</h2>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body p-0">
+        <!-- Car header strip -->
+        <div style="background:linear-gradient(135deg,rgba(0,201,141,0.12),rgba(14,165,201,0.08));border-bottom:1px solid var(--border);padding:1.25rem;border-radius:var(--radius-lg) var(--radius-lg) 0 0">
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:48px;height:48px;background:var(--mint-glow);border:1px solid var(--border-accent);border-radius:14px;display:flex;align-items:center;justify-content:center">
+              <i class="bi bi-car-front" style="color:var(--mint);font-size:1.4rem"></i>
+            </div>
+            <div>
+              <div style="font-family:'Exo 2',sans-serif;font-weight:700">{{ booking.car.year }} {{ booking.car.make }} {{ booking.car.model }}</div>
+              <div style="font-size:.78rem;color:var(--text-muted)"><i class="bi bi-geo-alt"></i> {{ booking.car.location }}</div>
+            </div>
+            <div class="ms-auto text-end">
+              <span class="pattern-badge"><i class="bi bi-shield-check"></i> Proxy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3">
+          <!-- Booking details -->
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem">
+                <div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">Check-in</div>
+                <div style="font-family:'Exo 2',sans-serif;font-weight:600;margin-top:.15rem">{{ booking.start_date }}</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem">
+                <div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em">Check-out</div>
+                <div style="font-family:'Exo 2',sans-serif;font-weight:600;margin-top:.15rem">{{ booking.end_date }}</div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="ds-divider">
+
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span style="color:var(--text-muted);font-size:.875rem">Duration</span>
+            <span style="font-weight:600">{{ (booking.end_date - booking.start_date).days }} day(s)</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span style="color:var(--text-muted);font-size:.875rem">Your balance</span>
+            <span style="font-weight:600;color:var(--teal)">${{ "%.2f"|format(current_user.balance) }}</span>
+          </div>
+
+          <hr class="ds-divider">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <span style="font-weight:700;font-size:.875rem">Total Due</span>
+            <span class="ds-price">${{ "%.2f"|format(booking.total_price) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form method="POST">
+      <button type="submit" class="btn btn-success w-100 py-3" style="font-size:1rem;border-radius:var(--radius-md)!important">
+        <i class="bi bi-lock-fill me-2"></i>Pay ${{ "%.2f"|format(booking.total_price) }}
+      </button>
+    </form>
+
+    <div class="text-center mt-3">
+      <a href="{{ url_for('bookings.my_bookings') }}" style="color:var(--text-muted);font-size:.8rem">← Back to Bookings</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

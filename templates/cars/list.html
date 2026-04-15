@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Browse Cars – DriveShare{% endblock %}
+{% block content %}
+
+<div class="ds-page-header fade-in">
+  <p class="ds-section-title">Marketplace</p>
+  <h2 class="mb-0">Find Your Ride</h2>
+</div>
+
+<!-- Search bar -->
+<div class="card mb-4 fade-in fade-in-1" style="border-color:var(--border-accent)!important">
+  <div class="card-body py-3">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label">Location</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+          <input type="text" name="location" class="form-control" placeholder="City or address" value="{{ location }}" />
+        </div>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Max Price / Day</label>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <input type="number" name="max_price" class="form-control" placeholder="Any" value="{{ max_price or '' }}" min="1" step="1" />
+        </div>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-ds w-100"><i class="bi bi-search"></i> Search</button>
+      </div>
+      <div class="col-md-2">
+        <a href="{{ url_for('cars.list_cars') }}" class="btn btn-outline-secondary w-100">Clear</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if cars %}
+  <div class="row g-3 fade-in fade-in-2">
+    {% for car in cars %}
+    <div class="col-md-4">
+      <div class="card h-100" style="cursor:pointer" onclick="location.href='{{ url_for('cars.detail', car_id=car.id) }}'">
+        <!-- Color-coded top strip -->
+        <div style="height:4px;background:linear-gradient(90deg,var(--mint-dim),var(--teal));border-radius:20px 20px 0 0"></div>
+        <div class="card-body p-3">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <h6 style="font-family:'Exo 2',sans-serif;font-weight:700;margin-bottom:.1rem;font-size:.95rem">
+                {{ car.year }} {{ car.make }} {{ car.model }}
+              </h6>
+              <div style="font-size:.75rem;color:var(--text-muted)">
+                <i class="bi bi-geo-alt"></i> {{ car.location }}
+              </div>
+            </div>
+            <span class="badge {% if car.is_available %}bg-success{% else %}bg-secondary{% endif %}">
+              {% if car.is_available %}Open{% else %}Closed{% endif %}
+            </span>
+          </div>
+
+          {% if car.description %}
+          <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:.75rem;line-height:1.4">
+            {{ car.description[:72] }}{% if car.description|length > 72 %}…{% endif %}
+          </p>
+          {% endif %}
+
+          <hr class="ds-divider" style="margin:.75rem 0">
+
+          <div class="d-flex align-items-end justify-content-between">
+            <div>
+              <span class="ds-price">${{ "%.0f"|format(car.price_per_day) }}</span>
+              <span class="ds-price-unit">/day</span>
+            </div>
+            {% if car.mileage %}
+            <div style="font-size:.72rem;color:var(--text-muted)">
+              <i class="bi bi-speedometer2"></i> {{ "{:,}".format(car.mileage) }} mi
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="card-footer px-3 py-2">
+          <a href="{{ url_for('cars.detail', car_id=car.id) }}" class="btn btn-ds btn-sm w-100">
+            View Details <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card text-center py-5 fade-in fade-in-2">
+    <div class="card-body">
+      <i class="bi bi-car-front" style="font-size:3rem;color:var(--text-muted)"></i>
+      <h5 style="margin-top:1rem;color:var(--text-secondary)">No cars found</h5>
+      <p style="color:var(--text-muted);font-size:.875rem">Try adjusting your search filters.</p>
+      <a href="{{ url_for('cars.list_cars') }}" class="btn btn-ds">Clear Filters</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

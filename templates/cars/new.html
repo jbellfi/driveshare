@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}List a Car – DriveShare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 fade-in">
+    <div class="ds-page-header">
+      <div class="d-flex align-items-center gap-3">
+        <div>
+          <p class="ds-section-title mb-0">Owner Portal</p>
+          <h2 class="mb-0">List Your Car</h2>
+        </div>
+        <div class="ms-auto"><span class="pattern-badge"><i class="bi bi-layers"></i> Builder Pattern</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body p-4">
+        <form method="POST">
+          <p class="ds-section-title" style="font-size:.65rem">Vehicle Details</p>
+          <div class="row mb-3">
+            <div class="col">
+              <label class="form-label">Make</label>
+              <input type="text" name="make" class="form-control" placeholder="Toyota" required />
+            </div>
+            <div class="col">
+              <label class="form-label">Model</label>
+              <input type="text" name="model" class="form-control" placeholder="Camry" required />
+            </div>
+          </div>
+          <div class="row mb-4">
+            <div class="col">
+              <label class="form-label">Year</label>
+              <input type="number" name="year" class="form-control" placeholder="2021" min="1990" max="2026" required />
+            </div>
+            <div class="col">
+              <label class="form-label">Mileage</label>
+              <input type="number" name="mileage" class="form-control" placeholder="0" min="0" />
+            </div>
+          </div>
+
+          <p class="ds-section-title" style="font-size:.65rem">Listing Info</p>
+          <div class="mb-3">
+            <label class="form-label">Pickup Location</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+              <input type="text" name="location" class="form-control" placeholder="City, State" required />
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Price per Day</label>
+            <div class="input-group">
+              <span class="input-group-text">$</span>
+              <input type="number" name="price_per_day" class="form-control" placeholder="45.00" min="1" step="0.01" required />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Description <span style="color:var(--text-muted);text-transform:none;font-weight:400">(optional)</span></label>
+            <textarea name="description" class="form-control" rows="3" placeholder="Clean interior, great fuel economy…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-ds w-100 py-2">
+            <i class="bi bi-check-circle"></i> Publish Listing
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

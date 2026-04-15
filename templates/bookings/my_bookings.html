@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}My Bookings – DriveShare{% endblock %}
+{% block content %}
+<h3 class="mb-4">My Bookings</h3>
+
+{% if bookings %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle bg-white shadow-sm rounded">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th><th>Car</th><th>Dates</th><th>Total</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>
+          <a href="{{ url_for('cars.detail', car_id=b.car_id) }}">
+            {{ b.car.year }} {{ b.car.make }} {{ b.car.model }}
+          </a>
+        </td>
+        <td class="small">{{ b.start_date }} → {{ b.end_date }}</td>
+        <td class="fw-bold">${{ "%.2f"|format(b.total_price) }}</td>
+        <td>
+          <span class="badge
+            {% if b.status == 'confirmed' %}bg-success
+            {% elif b.status == 'cancelled' %}bg-danger
+            {% else %}bg-warning text-dark{% endif %}">
+            {{ b.status }}
+          </span>
+        </td>
+        <td>
+          {% if b.status == 'pending' %}
+            <a href="{{ url_for('payments.pay', booking_id=b.id) }}" class="btn btn-ds btn-sm me-1">
+              <i class="bi bi-credit-card"></i> Pay
+            </a>
+            <form method="POST" action="{{ url_for('bookings.cancel_booking', booking_id=b.id) }}" class="d-inline">
+              <button type="submit" class="btn btn-outline-danger btn-sm"
+                      onclick="return confirm('Cancel this booking?')">Cancel</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">You have no bookings yet. <a href="{{ url_for('cars.list_cars') }}">Browse available cars</a>.</div>
+{% endif %}
+{% endblock %}

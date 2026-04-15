@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Send Message – DriveShare{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header card-header-ds">
+        <h5 class="mb-0"><i class="bi bi-chat"></i> Message to {{ receiver.username }}</h5>
+      </div>
+      <div class="card-body p-4">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea name="body" class="form-control" rows="4" required
+                      placeholder="Type your message…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-ds w-100">
+            <i class="bi bi-send"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="mt-2 text-center">
+      <a href="{{ url_for('messages.inbox') }}" class="small text-muted">← Back to Inbox</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Booking Requests – DriveShare{% endblock %}
+{% block content %}
+<h3 class="mb-4">Booking Requests for My Cars</h3>
+
+{% if bookings %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle bg-white shadow-sm rounded">
+    <thead class="table-dark">
+      <tr><th>#</th><th>Car</th><th>Renter</th><th>Dates</th><th>Total</th><th>Status</th><th>Contact</th></tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.car.year }} {{ b.car.make }} {{ b.car.model }}</td>
+        <td>{{ b.renter.username }}</td>
+        <td class="small">{{ b.start_date }} → {{ b.end_date }}</td>
+        <td>${{ "%.2f"|format(b.total_price) }}</td>
+        <td>
+          <span class="badge
+            {% if b.status == 'confirmed' %}bg-success
+            {% elif b.status == 'cancelled' %}bg-danger
+            {% else %}bg-warning text-dark{% endif %}">
+            {{ b.status }}
+          </span>
+        </td>
+        <td>
+          <a href="{{ url_for('messages.send_message', receiver_id=b.renter_id) }}"
+             class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-chat"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">No booking requests for your cars yet.</div>
+{% endif %}
+{% endblock %}
